@@ -1,6 +1,6 @@
 /* مدير الأوردرات — service worker
    غيّر رقم النسخة في CACHE_NAME مع كل تحديث للتطبيق. */
-var VERSION = '1.0.0-2026-12-24';
+var VERSION = '1.0.1-2026-12-24';
 var CACHE_NAME = 'kitchen-app-' + VERSION;
 var ASSETS = [
   './',

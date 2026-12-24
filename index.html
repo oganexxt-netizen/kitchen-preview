@@ -1795,6 +1795,7 @@ document.addEventListener('click',function(e){
   var a=el.dataset.action;
 
   if(a==='tab'){ go(el.dataset.tab); return; }
+  if(a==='go-menu'){ closeModal(); go('menu'); return; }
   if(a==='new-order'){ if(!subGate('عشان تضيف أوردر جديد لازم تفعّل الاشتراك. بياناتك كلها موجودة ومقروءة زي ما هي.')) return; openEdit(null); return; }
   if(a==='edit-order'){ openEdit(el.dataset.id); return; }
   if(a==='back'){ render('orders'); return; }
@@ -2100,7 +2101,7 @@ function menuPickModal(){
   var list=menuList().filter(function(m){ return String(m.name||'').trim(); });
   if(!list.length){
     openModal('<h3 style="margin-bottom:8px">المنيو فاضي</h3><p class="hint">ضيف أصنافك في «المنيو» الأول عشان تختار منها.</p>'+
-      '<div class="modal-actions" style="margin-top:14px"><button class="btn btn-primary" data-action="modal-close">تمام</button></div>');
+      '<div class="modal-actions" style="margin-top:14px"><button class="btn btn-ghost" data-action="modal-close">تمام</button><button class="btn btn-primary" data-action="go-menu">افتحي المنيو</button></div>');
     return;
   }
   var h='<h3 style="margin-bottom:10px">اختار من المنيو</h3>';
