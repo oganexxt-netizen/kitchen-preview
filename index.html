@@ -1945,7 +1945,8 @@ document.addEventListener('input',function(e){
     if(!draft.items[_i]) return;
     draft.items[_i][_f]=(_f==='name')?el.value:num(el.value);
     if((draft.items||[]).length){ draft.total=itemsTotal(draft); var tt=$('#inpTotal'); if(tt) tt.value=Math.round(draft.total); }
-    var _l=$('#itemList'); if(_l){ _l.innerHTML=itemRowsHTML(); }
+    var _ln=document.querySelector('[data-line="'+_i+'"]');
+    if(_ln) _ln.textContent=money(num(draft.items[_i].qty||1)*num(draft.items[_i].price))+' جنيه';
     return;
   }
   if(el.dataset.mf){
@@ -2023,7 +2024,7 @@ function itemRowsHTML(){
         '<div class="field" style="margin:0"><label>سعر الوحدة</label><input class="inp" type="number" inputmode="numeric" data-if="price" data-i="'+i+'" value="'+(num(x.price)||'')+'" placeholder="0"></div>'+
       '</div>'+
       '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">'+
-        '<span class="hint" style="margin:0">'+money(num(x.qty||1)*num(x.price))+' جنيه</span>'+
+        '<span class="hint" style="margin:0" data-line="'+i+'">'+money(num(x.qty||1)*num(x.price))+' جنيه</span>'+
         '<button class="linkbtn" data-action="del-item" data-i="'+i+'">حذف</button>'+
       '</div>'+
     '</div>';
